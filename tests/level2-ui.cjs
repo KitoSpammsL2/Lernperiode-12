@@ -41,7 +41,8 @@ const server = http.createServer((req,res) => {
         if(msg.method==='Runtime.exceptionThrown') errors.push(msg.params.exceptionDetails);
         if(msg.method==='Runtime.consoleAPICalled' && msg.params.type==='error') errors.push(msg.params.args);
         if(msg.method==='Network.responseReceived' && msg.params.response.status>=400) failed.push(msg.params.response.url);
-        if(msg.method==='Network.loadingFailed') failed.push(msg.params.errorText);
+        // Beim bewussten Seitenwechsel bricht Chrome laufende Ladevorgänge ab.
+        if(msg.method==='Network.loadingFailed' && !msg.params.canceled) failed.push(msg.params.errorText);
     });
     const cdp=(method,params={})=>new Promise((resolve,reject)=>{
         const id=++serial; pending.set(id,{resolve,reject}); ws.send(JSON.stringify({id,method,params}));
@@ -304,7 +305,7 @@ const server = http.createServer((req,res) => {
     }
     await object('tuer');
     await waitFor("location.pathname.endsWith('room4.html') && document.readyState==='complete' && typeof puzzleArea !== 'undefined'");
-    await check("currentLevel===4 && getUnlockedLevel()===4 && getSolvedCount()===0 && getTimeLeft()>=295",'Level 3 führt zu Level 4 mit neuem Timer');
+    await check("currentLevel===4 && getUnlockedLevel()===4 && getSolvedCount()===0 && getTimeLeft()>=415 && getTimeLeft()<=420",'Level 3 führt zu Level 4 mit sieben Minuten');
     await evaluate("const oldLevel4=loadProgress();oldLevel4.level4={puzzle1:true,puzzle2:true,puzzle3:true};localStorage.setItem(progressStorageKey,JSON.stringify(oldLevel4));addItem({id:'zugangskarte',name:'Zugangskarte'});saveInventory([...loadInventory(),{id:'level3-test-item',name:'Erhalten',level:3}])");
     await cdp('Page.reload'); await waitFor("document.readyState==='complete' && typeof puzzles!=='undefined'");
     await check("getSolvedCount()===0 && !hasItem('zugangskarte') && hasItem('level3-test-item') && loadProgress().level3.puzzle1", 'Level-4-Platzhalter migriert und andere Levels erhalten');
@@ -352,6 +353,62 @@ const server = http.createServer((req,res) => {
     }
     await click('#processForm button');
     await check('getSolvedCount()===3', 'alle drei neuen Level-4-Rätsel über die Oberfläche gelöst');
+    await object('tuer');
+    await waitFor("location.pathname.endsWith('room5.html') && document.readyState==='complete' && typeof puzzleArea!=='undefined'");
+    await check('currentLevel===5 && getUnlockedLevel()===5 && getSolvedCount()===0 && getTimeLeft()>=595', 'Finale mit zehn Minuten freigeschaltet');
+    await object('programm');
+    await check("document.querySelector('.puzzle-locked').textContent.includes('Ausstiegsschlüssel')", 'Programm verlangt zuerst Schlüssel');
+    await object('schluessel');
+    await click('#keyForm button');
+    await check("getSolvedCount()===0 && document.getElementById('puzzleFeedback').textContent.includes('zwischen 1 und 6')", 'leere Schlüsselbelegung erklärt');
+    for(const letter of 'ABCD') await fill('#key'+letter,'2');
+    await click('#keyForm button');
+    await check("getSolvedCount()===0 && document.getElementById('puzzleFeedback').textContent.includes('unterschiedlich')", 'doppelte Schlüsselziffern erklärt');
+    for(const [letter,digit] of [...'ABCD'].map((letter,i)=>[letter,'1652'[i]])) await fill('#key'+letter,digit);
+    await click('#keyForm button'); await check('getSolvedCount()===0', 'falscher Schlüssel abgelehnt');
+    await click('#puzzleGlitchButton');
+    await check("getComputedStyle(document.querySelector('#puzzleArea .glitch-hint')).display!=='none'", 'Schlüsselbedingungen im Scan sichtbar');
+    for(const [letter,digit] of [...'ABCD'].map((letter,i)=>[letter,'2561'[i]])) await fill('#key'+letter,digit);
+    await click('#keyForm button');
+    await check("getSolvedCount()===1 && loadInventory().find(i=>i.id==='ausstiegsschluessel').value===25", 'Schlüssel mit Startwert gefunden');
+    await evaluate("saveInventory(loadInventory().filter(item=>item.id!=='ausstiegsschluessel'))");
+    await click('#closePuzzle'); await object('schluessel');
+    await check("getSolvedCount()===1 && loadInventory().find(i=>i.id==='ausstiegsschluessel').value===25", 'fehlende Belohnung nach unterbrochenem Speichern wiederhergestellt');
+    await object('programm');
+    await check("document.querySelector('.puzzle-locked').textContent.includes('Signalmodul')", 'ein einzelner Gegenstand öffnet das Programm nicht');
+    await object('notversorgung'); await click('#escapeModuleCheck');
+    await check("getSolvedCount()===1 && document.getElementById('puzzleFeedback').textContent.includes('genau drei')", 'fehlende Modulauswahl erklärt');
+    const triples=[];
+    for(let a=0;a<6;a++) for(let b=a+1;b<6;b++) for(let c=b+1;c<6;c++) triples.push([a,b,c].map(i=>'ABCDEF'[i]).join(''));
+    for(const choice of triples.filter(choice=>choice!=='BCD')) {
+        await evaluate("document.querySelectorAll('[data-escape-module]:checked').forEach(input=>input.click())");
+        for(const letter of choice) await click(`[data-escape-module="${letter}"]`);
+        await click('#escapeModuleCheck');
+        await check('getSolvedCount()===1 && !hasItem("signalmodul")', `Modulauswahl ${choice} abgelehnt`);
+    }
+    await evaluate("document.querySelectorAll('[data-escape-module]:checked').forEach(input=>input.click())");
+    for(const letter of 'BCD') await click(`[data-escape-module="${letter}"]`);
+    await click('#escapeModuleCheck');
+    await check("getSolvedCount()===2 && loadInventory().find(i=>i.id==='signalmodul').value===19", 'optimale Notversorgung gibt Signalmodul');
+    await cdp('Page.reload'); await waitFor("document.readyState==='complete' && document.querySelector('.object.solved')");
+    await check("getSolvedCount()===2 && hasItem('ausstiegsschluessel') && hasItem('signalmodul')", 'beide Gegenstände und Fortschritt nach Neuladen erhalten');
+    await object('programm');
+    await check("document.getElementById('programSeed').textContent==='44'", 'Programm verwendet die Werte der Gegenstände');
+    await click('#programForm button');
+    await check("getSolvedCount()===2 && document.getElementById('puzzleFeedback').textContent.includes('Wähle eine Anweisung')", 'fehlende Reparatureingabe erklärt');
+    for(const offset of [-3,-1,3]) {
+        await click(`input[name="programOffset"][value="${offset}"]`); await fill('#programThird','34');
+        await click('#programForm button'); await check('getSolvedCount()===2', 'falsche Programmreparatur abgelehnt');
+    }
+    await click('input[name="programOffset"][value="1"]'); await fill('#programThird','35');
+    await click('#programForm button'); await check('getSolvedCount()===2', 'falscher Zwischenwert abgelehnt');
+    for(const width of [1440,768,390,320]) {
+        await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+        await pause(150);
+        await check('document.documentElement.scrollWidth<=innerWidth', `Level 5 bei ${width}px ohne Überlauf`);
+    }
+    await fill('#programThird','034'); await click('#programForm button');
+    await check('getSolvedCount()===3', 'Ausstiegsprogramm gelöst und finale Tür freigeschaltet');
     await object('tuer');
     await check("currentState===GameState.WON && !!document.getElementById('winScreen') && getBestTime()>0",'Gewinnbildschirm und Bestzeit');
     await click('#backToMenu'); await waitFor("location.pathname.endsWith('index.html') && document.readyState==='complete'");
@@ -403,6 +460,26 @@ const server = http.createServer((req,res) => {
     await cdp('Page.reload');
     await waitFor("location.pathname.endsWith('room2.html') && document.readyState==='complete'");
     await check("currentLevel===2 && getSolvedCount()===0 && !document.getElementById('levelTransition') && !document.querySelector('.game-room').inert", 'Neuladen während Übergang erreicht spielbares Level 2');
+    await evaluate('returnToMenu()');
+    await waitFor("location.pathname.endsWith('index.html') && document.readyState==='complete' && document.querySelector('.level-buttons')");
+    await click('[data-level="5"]');
+    await waitFor("location.pathname.endsWith('room5.html') && document.readyState==='complete' && typeof puzzles!=='undefined'");
+    await object('schluessel');
+    for(const [letter,digit] of [...'ABCD'].map((letter,i)=>[letter,'2561'[i]])) await fill('#key'+letter,digit);
+    await click('#keyForm button');
+    await object('notversorgung');
+    for(const letter of 'BCD') await click(`[data-escape-module="${letter}"]`);
+    await click('#escapeModuleCheck');
+    await object('programm');
+    await click('input[name="programOffset"][value="1"]'); await fill('#programThird','34');
+    await evaluate('levelEndTime=Date.now()-1');
+    await click('#programForm button');
+    await check("currentState===GameState.LOST && getSolvedCount()===2 && !!document.getElementById('loseScreen')", 'richtige Antwort nach Zeitablauf führt nicht zum Gewinn');
+    await click('#restartLevel');
+    await waitFor("location.pathname.endsWith('room5.html') && document.readyState==='complete' && currentState===GameState.PLAYING");
+    await check("getSolvedCount()===0 && !hasItem('ausstiegsschluessel') && !hasItem('signalmodul') && getTimeLeft()>=595", 'Level-5-Neustart entfernt beide Gegenstände und setzt zehn Minuten');
+    await evaluate("Object.values(puzzles).forEach(p=>p.solved=true);levelEndTime=Date.now()-1;openDoor()");
+    await check("currentState===GameState.LOST && !document.getElementById('winScreen')", 'Ausgang nach Ablauf bleibt gesperrt');
     assert.deepEqual(errors,[],'keine Browser- oder Konsolenfehler'); assert.deepEqual(failed,[],'keine fehlgeschlagenen Ressourcen');
     console.log('PASS keine Browserfehler oder fehlgeschlagenen Ressourcen');
 })().catch(err=>{console.error(err);process.exitCode=1;}).finally(async()=>{

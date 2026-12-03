@@ -8,6 +8,9 @@ const level4Views = {
             <p class="glitch-hint">Jedes Rad läuft von 0 bis 9 im Kreis. Nach 9 kommt 0, vor 0 kommt 9.
                 Drehe A um +5, B um −7, C um +8 und D um −6 Schritte.
                 Lies danach die Räder in der Reihenfolge C → A → D → B ab.</p>
+            <details><summary>Denkanstoss</summary><p>Berechne jedes Rad einzeln.
+                Ziehe bei einem Ergebnis über 9 zehn ab und addiere bei einem negativen Ergebnis zehn.
+                Schreibe die Endstellungen auf, bevor du sie in die geforderte Reihenfolge bringst.</p></details>
             <form id="textForm">
                 <label for="textInput">Wartungscode</label>
                 <input id="textInput" type="text" inputmode="numeric" maxlength="4"
@@ -27,6 +30,9 @@ const level4Views = {
                 Die ersten beiden Bits wandern ans Ende. Beispiel: 100011 → 001110.
                 Verknüpfe danach Signal und verschobene Maske mit XOR.
                 Gleiche Bits ergeben 0, unterschiedliche Bits ergeben 1.</p>
+            <details><summary>Denkanstoss</summary><p>Schreibe die verschobene Maske unter das Signal.
+                Vergleiche jeweils die beiden Bits derselben Spalte. Die Ausgabe hat sechs Stellen,
+                auch wenn sie mit Nullen beginnt. Das erste Ausgabebit steht ganz links.</p></details>
             <div class="symbol-buttons" aria-label="Ausgabebits von links nach rechts">
                 ${[1, 2, 3, 4, 5, 6].map(position => `<button type="button" data-signal-bit="${position}"
                     aria-label="Bit ${position}: 0" aria-pressed="false">0</button>`).join("")}
@@ -51,6 +57,9 @@ const level4Views = {
             <p class="glitch-hint">A und B starten bei 0. C wartet auf A und B.
                 D wartet auf A. E wartet auf C und D.
                 Bei mehreren Vorgängern zählt der späteste Endzeitpunkt.</p>
+            <details><summary>Denkanstoss</summary><p>Berechne zuerst die Endzeiten von A und B.
+                Für den Start von C zählt die spätere davon. Berechne D als eigenen parallelen Zweig,
+                bevor du den Start von E bestimmst.</p></details>
             <form id="processForm">
                 <label for="processC">Startzeit von C</label>
                 <input id="processC" type="text" inputmode="numeric" maxlength="3" autocomplete="off">

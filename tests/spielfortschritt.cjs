@@ -88,6 +88,8 @@ const server = http.createServer((req,res) => {
 
     await solve(); await object('tuer'); await waitFor(level('room4.html'));
     await check("currentLevel===4 && getUnlockedLevel()===4 && getSolvedCount()===0 && getTimeLeft()>=295",'Level 4 startet mit neuem Timer');
+    await solve(); await object('tuer'); await waitFor(level('room5.html'));
+    await check('currentLevel===5 && getSolvedCount()===0 && getTimeLeft()>=595', 'Level 5 startet mit eigenem Timer');
     await solve(); await object('tuer');
     await check("currentState===GameState.WON && runSeconds>0 && getBestTime()===runSeconds",'ganzer Durchgang ergibt eine Bestzeit');
     const best = await evaluate('getBestTime()');
@@ -98,6 +100,7 @@ const server = http.createServer((req,res) => {
     await check("getSolvedCount()===0 && gameStartTime===null && localStorage.getItem('glitchProgress')===null",'Start in Level 2 beginnt ohne alten Fortschritt');
     await solve(); await object('tuer'); await waitFor(level('room3.html'));
     await solve(); await object('tuer'); await waitFor(level('room4.html'));
+    await solve(); await object('tuer'); await waitFor(level('room5.html'));
     await solve(); await object('tuer');
     await check(`currentState===GameState.WON && runSeconds===null && getBestTime()===${best}`,'Start in Level 2 verändert die Bestzeit nicht');
 

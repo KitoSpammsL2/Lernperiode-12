@@ -7,7 +7,7 @@ const GameState = {
 
 // Seiten des Spiels: neue Levels werden hier der Reihe nach eingetragen
 const menuPage = "index.html";
-const levelPages = ["room.html", "room2.html", "room3.html", "room4.html"];
+const levelPages = ["room.html", "room2.html", "room3.html", "room4.html", "room5.html"];
 const maxLevels = levelPages.length;
 
 const stateStorageKey = "glitchGameState";
@@ -16,6 +16,8 @@ const unlockedLevelKey = "glitchUnlockedLevel";
 
 // Zeit pro Level in Sekunden
 const levelSeconds = 300;
+// Mehr Lese- und Rechenzeit für Systemkern und Finale.
+const levelDurations = { 4: 420, 5: 600 };
 
 let currentState = GameState.START;
 let currentLevel = 1;
@@ -102,14 +104,14 @@ function announceState() {
 // Zeit des aktuellen Levels starten, nach dem Neuladen läuft die gespeicherte Zeit weiter
 function startLevelTime() {
     if (levelEndTime === null && currentState === GameState.PLAYING) {
-        levelEndTime = Date.now() + levelSeconds * 1000;
+        levelEndTime = Date.now() + (levelDurations[currentLevel] || levelSeconds) * 1000;
         saveGameState();
     }
 }
 
 // Restzeit des aktuellen Levels in Sekunden
 function getTimeLeft() {
-    if (levelEndTime === null) return levelSeconds;
+    if (levelEndTime === null) return levelDurations[currentLevel] || levelSeconds;
 
     return Math.max(0, Math.ceil((levelEndTime - Date.now()) / 1000));
 }

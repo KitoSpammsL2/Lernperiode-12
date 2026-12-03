@@ -24,6 +24,11 @@ const levelObjects = {
         schacht: "puzzle1",
         verstaerker: "puzzle2",
         kontrolle: "puzzle3"
+    },
+    5: {
+        schluessel: "puzzle1",
+        notversorgung: "puzzle2",
+        programm: "puzzle3"
     }
 };
 
@@ -137,7 +142,8 @@ const level2Views = {
 
 const puzzleViews = { 1: level1Views, 2: level2Views,
     3: typeof level3Views === "undefined" ? {} : level3Views,
-    4: typeof level4Views === "undefined" ? {} : level4Views }[currentLevel] || {};
+    4: typeof level4Views === "undefined" ? {} : level4Views,
+    5: typeof level5Views === "undefined" ? {} : level5Views }[currentLevel] || {};
 
 // Bereich, in dem das geöffnete Rätsel angezeigt wird
 const puzzleArea = document.createElement("section");
@@ -172,9 +178,15 @@ function openPuzzle(puzzleId) {
     });
     const view = puzzleViews[puzzleId];
     const solved = isPuzzleSolved(puzzleId);
+    // Falls das Speichern zwischen Rätselerfolg und Gegenstand unterbrochen wurde.
+    if (solved && view.reward && !hasItem(view.reward.id)) {
+        addItem(view.reward);
+        showInventory();
+    }
 
     // Manche Rätsel brauchen zuerst einen Gegenstand aus dem Inventar
-    const missingItem = !solved && view.requires && !hasItem(view.requires.id) ? view.requires : null;
+    const requirements = Array.isArray(view.requires) ? view.requires : (view.requires ? [view.requires] : []);
+    const missingItem = !solved && requirements.find(item => !hasItem(item.id));
     const content = missingItem
         ? `<p class="puzzle-locked">Hier fehlt noch etwas: <strong>${missingItem.name}</strong>. Finde diesen Gegenstand zuerst.</p>`
         : view.html;
@@ -256,6 +268,13 @@ function lockPuzzleInputs() {
 // Antwort vom Rätselsystem prüfen lassen und den Raum aktualisieren
 function submitAnswer(puzzleId, answer) {
     if (currentState !== GameState.PLAYING || levelChanging) return false;
+    if (getTimeLeft() === 0) {
+        loseGame();
+        return false;
+    }
+    const requires = puzzleViews[puzzleId].requires;
+    const requirements = Array.isArray(requires) ? requires : (requires ? [requires] : []);
+    if (requirements.some(item => !hasItem(item.id))) return false;
 
     const correct = checkPuzzle(puzzleId, answer);
 
