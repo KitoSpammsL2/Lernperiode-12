@@ -244,9 +244,9 @@ der neuen Rätsel zurückgesetzt. Andere Levels behalten ihren Fortschritt.
 
 ### Level 5 – Konzept für den letzten Sektor
 
-Der geplante letzte Raum heisst „Der Ausstieg“. Drei Aufgaben verbinden
-Logik, Ressourcenplanung und Programmablauf. Jede liefert einen Baustein
-für die nächste. Die Hinweise erklären die Regeln und lassen sich jederzeit
+Der letzte Raum heisst „Der Ausstieg“. Drei Aufgaben verbinden
+Logik, Ressourcenplanung und Programmablauf. Die ersten beiden liefern die
+Gegenstände für das Abschlussrätsel. Die Hinweise erklären die Regeln und lassen sich jederzeit
 über den Glitch-Modus wieder lesen. Fehlversuche bleiben korrigierbar.
 Der Timer und das Inventar werden aus der vorhandenen Spiellogik übernommen.
 
@@ -297,10 +297,9 @@ Die korrekte Spur lautet **44 → 22 → 11 → 34 → 17 → 52 → 26**.
 Die anderen Konstanten führen nach sechs Durchläufen zu 21, 4 oder 30.
 Nach erfolgreicher Prüfung öffnet sich der endgültige Ausgang.
 
-Beim Testen von Level 5 werden Verständlichkeit und benötigte Zeit erfasst.
-Zunächst gilt das bestehende Zeitlimit. Hinweise oder Zeit werden anhand der
-beobachteten Spielzeiten angepasst. Die Implementierung von Level 5 ist für
-den nächsten Termin vorgesehen.
+Level 5 ist mit diesen drei Rätseln spielbar. Über die aufklappbaren
+Denkanstösse können Spieler zusätzliche Hilfe abrufen. Der Ausgang öffnet
+sich erst nach drei gelösten Rätseln.
 
 
 ## 04.12 
@@ -321,10 +320,30 @@ den nächsten Termin vorgesehen.
 - [ ] Alle fünf Levels gesamthaft testen. (Browser-Tests auf Level 5 erweitern, Durchgang von Level 1 bis 5 prüfen, gefundene Fehler beheben)
 
 ### Laurentiu – COO & Rätselentwicklung
-- [ ] Level 4 testen und verbessern. (Alle drei Rätsel durchspielen, Hinweise und Schwierigkeit anpassen, Ablauf mit der Zugangskarte prüfen)
-- [ ] Erste zwei Rätsel von Level 5 entwickeln. (Schlüsselkern und Notversorgung programmieren, Glitch-Hinweise einbauen, Gegenstände ins Inventar legen)
-- [ ] Drittes Rätsel von Level 5 entwickeln und integrieren. (Ausstiegsprogramm programmieren, Schlüssel und Signalmodul voraussetzen, letzten Ausgang freigeben)
-- [ ] Schwierigkeit und Spielzeit abstimmen. (Alle fünf Levels durchspielen, Zeitlimit und Hinweise anpassen, zu schwere Stellen entschärfen)
+- [x] Level 4 testen und verbessern. (Alle drei Rätsel durchspielen, Hinweise und Schwierigkeit anpassen, Ablauf mit der Zugangskarte prüfen)
+- [x] Erste zwei Rätsel von Level 5 entwickeln. (Schlüsselkern und Notversorgung programmieren, Glitch-Hinweise einbauen, Gegenstände ins Inventar legen)
+- [x] Drittes Rätsel von Level 5 entwickeln und integrieren. (Ausstiegsprogramm programmieren, Schlüssel und Signalmodul voraussetzen, letzten Ausgang freigeben)
+- [x] Schwierigkeit und Spielzeit abstimmen. (Alle fünf Levels durchspielen, Zeitlimit und Hinweise anpassen, zu schwere Stellen entschärfen)
+
+Level 4 bietet zusätzliche Denkanstösse zum Überlauf der Zehnerräder, zur
+spaltenweisen XOR-Berechnung und zu parallelen Prozessen. Der Weg über die
+Zugangskarte ist mit richtigen, falschen und ungültigen Eingaben getestet.
+
+Level 5 enthält Schlüsselkern, Notversorgung und Ausstiegsprogramm. Die Werte
+25 und 19 bleiben mit den beiden Gegenständen im Inventar gespeichert. Das
+Programm benötigt beide Gegenstände und überprüft Reparatur und Zwischenwert.
+Für den spielbaren Abschluss sind Raumgrundgerüst und Levelwechsel ergänzt.
+
+Die vorläufige Zeitabstimmung berücksichtigt den zusätzlichen Lese- und
+Rechenaufwand: Level 1 bis 3 haben je fünf Minuten, Level 4 sieben Minuten,
+Level 5 zehn Minuten. Diese Werte sind eine Einschätzung anhand der Aufgaben;
+Spielzeiten unabhängiger Testpersonen wurden noch nicht erhoben. Die Hinweise
+sind optional, die mathematischen Bedingungen der Rätsel bleiben bestehen.
+
+Die automatisierten Browser-Prüfungen durchlaufen alle fünf Levels und prüfen
+zusätzlich alle 20 Dreierkombinationen der Notversorgung, Inventar nach Neuladen,
+Level-Neustart, den endgültigen Ausgang und Layouts bis 320 Pixel Breite.
+Antworten und Türöffnung nach Ablauf der Zeit werden sofort abgelehnt.
 
 ## 11.12
 

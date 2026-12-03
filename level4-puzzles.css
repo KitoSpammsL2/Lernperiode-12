@@ -1,4 +1,6 @@
 .level-four .game-room h1 { overflow-wrap: anywhere; }
+.level-four #puzzleArea details { margin: 16px 0; padding: 10px; border: 1px solid #36505e; }
+.level-four #puzzleArea summary { cursor: pointer; }
 .level-four #processForm { display: grid; gap: 10px; }
 .level-four #processForm input {
     box-sizing: border-box;

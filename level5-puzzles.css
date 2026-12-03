@@ -1,0 +1,18 @@
+.level-five .game-room h1 { overflow-wrap: anywhere; }
+.level-five .object { min-width: 0; overflow-wrap: anywhere; }
+.level-five .escape-form { display: grid; gap: 10px; }
+.level-five .escape-form input[type="text"] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #00ffff;
+    border-radius: 8px;
+    font: inherit;
+}
+.level-five .escape-modules { display: grid; gap: 12px; margin: 18px 0; }
+.level-five .escape-modules label,
+.level-five fieldset label { display: block; padding: 10px; border: 1px solid #36505e; border-radius: 8px; }
+.level-five fieldset { min-width: 0; margin: 0; padding: 10px; border: 1px solid #36505e; }
+.level-five #puzzleArea { overflow-wrap: anywhere; }
+.level-five #puzzleArea details { margin: 16px 0; padding: 10px; border: 1px solid #36505e; }
+.level-five #puzzleArea summary { cursor: pointer; }

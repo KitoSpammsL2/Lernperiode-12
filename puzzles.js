@@ -24,6 +24,11 @@ const levelPuzzles = {
         puzzle1: "7285",
         puzzle2: "000100",
         puzzle3: "5:10:12"
+    },
+    5: {
+        puzzle1: "2561",
+        puzzle2: "BCD",
+        puzzle3: "1:34"
     }
 };
 
@@ -187,7 +192,9 @@ function addItem(item) {
 
     if (items.some(saved => saved.id === item.id)) return false;
 
-    items.push({ id: item.id, name: item.name, symbol: item.symbol || "◆", level: currentLevel });
+    const saved = { id: item.id, name: item.name, symbol: item.symbol || "◆", level: currentLevel };
+    if (Number.isFinite(item.value)) saved.value = item.value;
+    items.push(saved);
     saveInventory(items);
     return true;
 }

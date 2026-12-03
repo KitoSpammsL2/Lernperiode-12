@@ -121,7 +121,7 @@ function setupBitPuzzle(puzzleId) {
             return;
         }
         const correct = submitAnswer(puzzleId, position + ":" + payload);
-        if (!correct && position === 6) {
+        if (!correct && position === 6 && currentState === GameState.PLAYING) {
             showPuzzleFeedback("Die Bitposition stimmt. Prüfe die Lesereihenfolge der Nutzbits.", false);
         }
     });

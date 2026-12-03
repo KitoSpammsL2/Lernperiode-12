@@ -21,6 +21,11 @@ function openDoor() {
         return false;
     }
 
+    if (getTimeLeft() === 0) {
+        loseGame();
+        return false;
+    }
+
     if (!checkDoor()) {
         return false;
     }

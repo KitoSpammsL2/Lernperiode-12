@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLITCH – Level 5</title>
+    <link rel="stylesheet" href="room.css">
+    <link rel="stylesheet" href="room-puzzles.css">
+    <link rel="stylesheet" href="faruk-design.css">
+    <link rel="stylesheet" href="room2.css">
+    <link rel="stylesheet" href="level-transitions.css">
+    <link rel="stylesheet" href="level5-puzzles.css">
+</head>
+<!-- Spielbares Grundgerüst für den Ausstieg mit den gemeinsamen Raumfunktionen. -->
+<body class="level-two level-five">
+
+    <header class="hud">
+        <h2>GLITCH // LEVEL 05</h2>
+
+        <div class="stats">
+            <span class="timer-stat"><span class="stat-label">RESTZEIT</span><span id="timer" role="timer" aria-label="Verbleibende Zeit">10:00</span></span>
+            <span class="progress-stat"><span class="stat-label">FORTSCHRITT</span><span id="progress" role="status">Rätsel: 0/3</span><progress id="puzzleProgress" value="0" max="3" aria-label="Gelöste Rätsel"></progress></span>
+        </div>
+    </header>
+
+    <main class="game-room">
+
+        <p class="sector-label">SEKTOR 04 / WARTUNG AKTIV</p>
+        <h1>SYSTEMKERN</h1>
+        <p class="subtitle">Ermittle den Schlüssel, sichere die Notversorgung und repariere das Ausstiegsprogramm.</p>
+
+        <div class="core-briefing"><span>SYSTEMZUGRIFF</span><p>Wartung, Signal und Prozesse steuern den Kern. Gefundene Gegenstände erscheinen im Inventar und werden bei passenden Rätseln automatisch verwendet.</p></div>
+
+        <div class="objects" role="group" aria-label="Interaktive Objekte">
+            <button type="button" class="object" data-object="schluessel">
+                <span class="object-index" aria-hidden="true">01 / WARTUNG</span>
+                <span class="symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="21"/><path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/><circle cx="32" cy="32" r="8"/></svg></span>
+                <strong>SCHLÜSSELKERN</strong>
+                <span class="object-description">Vier unbekannte Ziffern bestimmen</span>
+                <span class="glitch-signal" aria-hidden="true">SIGNAL ENTDECKT</span>
+                <span class="object-status">Untersuchen →</span>
+            </button>
+
+            <button type="button" class="object" data-object="notversorgung">
+                <span class="object-index" aria-hidden="true">02 / SIGNAL</span>
+                <span class="symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 27v29M20 56h24M21 21a16 16 0 010-11M43 10a16 16 0 010 22M14 5a26 26 0 000 33M50 5a26 26 0 010 33"/><circle cx="32" cy="21" r="5"/></svg></span>
+                <strong>NOTVERSORGUNG</strong>
+                <span class="object-description">Drei Module optimal kombinieren</span>
+                <span class="glitch-signal" aria-hidden="true">SIGNAL ENTDECKT</span>
+                <span class="object-status">Untersuchen →</span>
+            </button>
+
+            <button type="button" class="object" data-object="programm">
+                <span class="object-index" aria-hidden="true">03 / PROZESSE</span>
+                <span class="symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="17" height="17" rx="3"/><rect x="42" y="6" width="17" height="17" rx="3"/><rect x="24" y="42" width="17" height="17" rx="3"/><path d="M14 23v9h37v-9M32 32v10"/></svg></span>
+                <strong>AUSSTIEGSPROGRAMM</strong>
+                <span class="object-description">Schlüssel und Signalmodul einsetzen</span>
+                <span class="glitch-signal" aria-hidden="true">SIGNAL ENTDECKT</span>
+                <span class="object-status">Untersuchen →</span>
+            </button>
+
+            <button type="button" class="object" data-object="tuer">
+                <span class="object-index" aria-hidden="true">04 / EXIT</span>
+                <span class="symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 56h40M18 56V8h28v48M37 30v5M25 15h14v34H25"/></svg></span>
+                <strong>AUSGANG</strong>
+                <span class="object-description">Drei Rätsel öffnen die Tür</span>
+                <span class="object-status">Gesperrt</span>
+            </button>
+        </div>
+
+        <div class="control-panel">
+            <button type="button" id="glitchButton" aria-pressed="false">GLITCH-MODUS</button>
+            <p id="glitchStatus" class="scan-status" role="status">NORMALANSICHT · Hinweisscan deaktiviert</p>
+            <p class="control-hint">Untersuche ein Objekt und aktiviere den Scan für seine verborgenen Hinweise.</p>
+        </div>
+
+        <p id="message" role="status">System bereit. Untersuche den Raum.</p>
+    </main>
+
+    <script src="level-transitions.js"></script>
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+    <script src="puzzles.js"></script>
+    <script src="door.js"></script>
+    <script src="room.js"></script>
+    <script src="level5-puzzles.js"></script>
+    <script src="room-puzzles.js"></script>
+    <script src="faruk-room2.js"></script>
+</body>
+</html>
