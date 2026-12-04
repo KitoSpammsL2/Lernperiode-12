@@ -68,6 +68,7 @@ const server = http.createServer((req,res) => {
     await cdp('Page.navigate',{url:base+'/index.html'}); await waitFor("document.readyState==='complete' && !!document.getElementById('startButton')");
     await evaluate("localStorage.clear(); sessionStorage.clear()");
     await check("[...document.querySelectorAll('.level-buttons button')].filter(b=>b.disabled).length===maxLevels-1",'nur Level 1 ist zu Beginn frei');
+    await check("maxLevels===5 && levelPages[4]==='room5.html' && document.querySelectorAll('.level-buttons button').length===5",'Levelauswahl zeigt alle fünf Levels');
 
     await click('#startButton'); await waitFor(level('room.html'));
     await solve(); await object('tuer'); await waitFor(level('room2.html'));
@@ -90,6 +91,7 @@ const server = http.createServer((req,res) => {
     await check("currentLevel===4 && getUnlockedLevel()===4 && getSolvedCount()===0 && getTimeLeft()>=295",'Level 4 startet mit neuem Timer');
     await solve(); await object('tuer'); await waitFor(level('room5.html'));
     await check('currentLevel===5 && getSolvedCount()===0 && getTimeLeft()>=595', 'Level 5 startet mit eigenem Timer');
+    await check("document.querySelector('.game-room h1').textContent==='DER AUSSTIEG' && document.querySelector('.sector-label').textContent.includes('05')",'Level 5 zeigt den letzten Raum');
     await solve(); await object('tuer');
     await check("currentState===GameState.WON && runSeconds>0 && getBestTime()===runSeconds",'ganzer Durchgang ergibt eine Bestzeit');
     const best = await evaluate('getBestTime()');
