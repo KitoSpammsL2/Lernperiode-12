@@ -1,0 +1,33 @@
+/* Start und Anleitung: dieselbe Neon-Sprache wie in den Spielräumen. */
+.menu, .menu:has(.ranking) { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'start' 'levels' 'quick' 'guide'; gap: 24px; max-width: 760px; min-height: 100svh; margin: auto; padding: 48px 24px; align-content: center; text-align: left; }
+.menu:has(.ranking) { grid-template-areas: 'intro' 'start' 'levels' 'ranking' 'quick' 'guide'; }
+.menu-intro { grid-area: intro; }
+.menu .menu-eyebrow { color: #9fb7c8; font-size: 10px; letter-spacing: 3px; margin: 0 0 12px; }
+.menu .menu-intro h1 { font-size: clamp(48px, 9vw, 84px); line-height: 1; letter-spacing: 8px; margin: 0; }
+.menu .menu-intro h2 { font-size: clamp(15px, 3vw, 21px); letter-spacing: 3px; color: #ff91d9; margin: 16px 0; }
+.menu .menu-story { color: #c4d6e5; line-height: 1.75; max-width: 580px; margin: 20px 0; }
+.menu-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.menu-facts span { color: #b5c5d5; font-size: 11px; border: 1px solid #294352; border-radius: 20px; padding: 6px 12px; }
+.menu #startButton { grid-area: start; display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; margin: 0; padding: 14px 22px; background: #00ffff; color: #070910; border: 1px solid #00ffff; font-size: 16px; letter-spacing: 2px; font-weight: bold; }
+.menu #startButton:hover { background: #b4ffff; box-shadow: 0 0 24px #00ffff30; }
+.menu .level-select { grid-area: levels; margin: 0; }
+.menu .level-select h3 { font-size: 12px; letter-spacing: 2px; color: #b5c5d5; }
+.menu .level-buttons { justify-content: flex-start; gap: 8px; margin-top: 12px; }
+.menu .level-buttons button { margin: 0; flex: 1 0 85px; padding: 10px 12px; min-height: 44px; font-size: 13px; border-width: 1px; }
+.menu .level-note { font-size: 11px; line-height: 1.6; color: #9fb7c8; }
+.menu .ranking { grid-area: ranking; width: 100%; margin: 0; }
+.menu-quickstart { grid-area: quick; padding: 20px; border: 1px solid #294352; border-radius: 12px; background: #0d1723; }
+.menu-quickstart h3 { font-size: 11px; letter-spacing: 2px; color: #00ffff; margin: 0 0 16px; }
+.menu-quickstart ol { list-style: none; counter-reset: steps; margin: 0; padding: 0; display: grid; gap: 16px; }
+.menu-quickstart li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 12px; counter-increment: steps; }
+.menu-quickstart li::before { content: '0' counter(steps); grid-row: 1 / 3; font: 14px Consolas, monospace; color: #ff91d9; }
+.menu-quickstart strong { font-size: 13px; color: #edf5ff; }
+.menu-quickstart li span { font-size: 12px; color: #b5c5d5; line-height: 1.6; }
+.menu .glitch-guide { grid-area: guide; width: 100%; margin: 0; }
+.menu .glitch-guide summary { min-height: 44px; box-sizing: border-box; font-size: 13px; }
+.menu .glitch-guide-content { max-height: none; padding: 20px; }
+.menu :is(button, input, summary):focus-visible { outline: 3px solid white; outline-offset: 4px; }
+@media (min-width: 1000px) {
+    .menu:has(.ranking) { max-width: 1180px; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-areas: 'intro ranking' 'start ranking' 'levels ranking' 'quick ranking' 'guide guide'; gap: 24px 60px; align-items: start; }
+}
+@media (max-width: 420px) { .menu, .menu:has(.ranking) { padding: 32px 16px; gap: 22px; } .menu .menu-eyebrow { letter-spacing: 1.5px; } .menu-quickstart { padding: 16px; } }

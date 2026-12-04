@@ -345,3 +345,30 @@ body {
     body:not(.level-two) .stats { font-size: 18px; }
     body:not(.level-two) .glitch-hint { overflow-wrap: anywhere; font-size: 12px; }
 }
+
+/* Gemeinsamer Abschluss mit eigenem Übergang aus dem letzten Raum. */
+.game-end { position: fixed; inset: 0; z-index: 9999; display: flex; padding: 24px; overflow-y: auto; background: radial-gradient(ellipse at top, #16303c, #070910 70%); color: #edf5ff; font-family: Arial, sans-serif; box-sizing: border-box; }
+.game-end .end-card { box-sizing: border-box; width: min(100%, 760px); flex-shrink: 0; margin: auto; padding: clamp(24px, 5vw, 48px); border: 1px solid #00ffff55; border-radius: 16px; background: #0b1420; text-align: center; box-shadow: 0 0 80px #00ffff12; }
+.game-end .end-eyebrow { margin: 0; color: #9fb7c8; font-size: 10px; letter-spacing: 2px; line-height: 1.6; }
+#winScreen .finish-card h1, #loseScreen .lose-card h1 { margin: 20px 0; font-size: clamp(25px, 5vw, 42px); line-height: 1.2; letter-spacing: 2px; text-shadow: 0 0 24px #00ffff35; overflow-wrap: anywhere; }
+.game-end .finish-story { max-width: 540px; margin: 0 auto 24px; color: #c4d6e5; font-size: 15px; line-height: 1.8; }
+.game-end .finish-metrics { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 12px; }
+.game-end .finish-metrics p { margin: 0; padding: 14px 18px; border: 1px solid #294352; border-radius: 8px; color: #c4fbff; background: #101f2b; font-size: 15px; font-variant-numeric: tabular-nums; }
+.game-end .finish-rank { padding: 14px 18px; border: 1px solid #ff00aa45; border-radius: 8px; background: #ff00aa07; color: #ffb2e6; }
+.game-end .finish-rank p { margin: 0; font-size: 13px; line-height: 1.7; }
+.game-end .end-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.game-end .end-actions button { min-height: 48px; padding: 12px 18px; margin: 0; border: 1px solid #00ffff; border-radius: 8px; color: #00ffff; background: #101d29; font: 13px Arial, sans-serif; cursor: pointer; }
+.game-end .end-actions button:first-child { background: #00ffff; color: #070910; }
+.game-end .end-actions button:hover { box-shadow: 0 0 20px #00ffff35; }
+.game-end .end-actions button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.game-end .finish-portal { display: grid; place-items: center; width: 86px; height: 86px; margin: 28px auto; border: 1px solid #5effa6; border-radius: 50%; box-shadow: 0 0 32px #5effa620, inset 0 0 24px #00ffff18; color: #83ffc0; font-size: 42px; }
+#winScreen .finish-card { animation: escapeArrive .65s ease-out both; }
+#winScreen .finish-portal { animation: portalOpen .8s ease-out both; }
+#loseScreen .lose-card { border-color: #ff00aa70; }
+@keyframes escapeArrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes portalOpen { from { opacity: 0; transform: scale(.75); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 600px) { .game-end { padding: 16px; } .game-end .end-card { padding: 24px 18px; } .game-end .end-actions { flex-direction: column; } .game-end .end-actions button { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { #winScreen .finish-card, #winScreen .finish-portal { animation: none; } }
+/* Endaktionen überschreiben die allgemeinen Raumbuttons konsistent. */
+:is(#winScreen, #loseScreen) .end-actions button { margin: 0; font: 13px Arial, sans-serif; color: #00ffff; background: #101d29; border: 1px solid #00ffff; }
+:is(#winScreen, #loseScreen) .end-actions button:first-child { color: #070910; background: #00ffff; }

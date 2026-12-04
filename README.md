@@ -307,10 +307,10 @@ sich erst nach drei gelösten Rätseln.
 
 
 ### Faruk – CEO & Frontend
-- [ ] Startbildschirm und Spielanleitung gestalten. (Kurze Einleitung zur Geschichte und Bedienungshinweise im Hauptmenü, einheitliches Design, Darstellung auf dem Handy prüfen)
-- [ ] Grunddesign für Level 5 entwickeln. (Letzten Raum „Der Ausstieg“ mit HTML/CSS gestalten, passende Objekte platzieren, einheitliches Design übernehmen)
-- [ ] Design von Level 5 fertigstellen. (Spielraum an Laurentius Rätsel anpassen, Glitch-Effekte und Hinweise abstimmen, Darstellung auf dem Handy prüfen)
-- [ ] Gewinn- und Abschlussbildschirm gestalten. (Ende der Geschichte zeigen, Zeit und Ranglistenplatz darstellen, Übergang nach dem letzten Ausgang)
+- [x] Startbildschirm und Spielanleitung gestalten. (Kurze Einleitung zur Geschichte und Bedienungshinweise im Hauptmenü, einheitliches Design, Darstellung auf dem Handy prüfen)
+- [x] Grunddesign für Level 5 entwickeln. (Letzten Raum „Der Ausstieg“ mit HTML/CSS gestalten, passende Objekte platzieren, einheitliches Design übernehmen)
+- [x] Design von Level 5 fertigstellen. (Spielraum an Laurentius Rätsel anpassen, Glitch-Effekte und Hinweise abstimmen, Darstellung auf dem Handy prüfen)
+- [x] Gewinn- und Abschlussbildschirm gestalten. (Ende der Geschichte zeigen, Zeit und Ranglistenplatz darstellen, Übergang nach dem letzten Ausgang)
 
 
 ### Kaito – CTO & Spiellogik
