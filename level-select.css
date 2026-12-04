@@ -128,12 +128,6 @@
 #rankingList .ranking-empty { display: block; padding: 24px 12px; color: #b5c5d5; font-size: 13px; text-align: center; border: 1px dashed #36505e; border-radius: 8px; }
 #rankingList[data-state="error"] .ranking-empty { color: #ffcf7d; }
 .ranking :is(button, input):focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-@media (min-width: 950px) {
-    .menu:has(.ranking) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-content: center; align-items: center; column-gap: 64px; max-width: 1160px; margin: auto; }
-    .menu:has(.ranking) > :not(.ranking) { grid-column: 1; }
-    .menu:has(.ranking) .ranking { grid-column: 2; grid-row: 1 / span 7; margin: 0; align-self: center; }
-    .menu:has(.ranking) .glitch-guide { width: 100%; }
-}
 @media (max-width: 420px) {
     .ranking { padding: 20px 14px; }
     #rankingList li { padding-left: 4px; padding-right: 4px; gap: 6px; grid-template-columns: 25px minmax(0, 1fr) auto; }

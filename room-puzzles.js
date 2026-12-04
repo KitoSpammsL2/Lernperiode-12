@@ -411,9 +411,11 @@ function updateDoor() {
             object.appendChild(status);
         }
         const required = puzzleViews[puzzleId].requires;
-        const missing = !solved && required && !hasItem(required.id);
-        object.classList.toggle("item-required", Boolean(missing));
-        status.textContent = solved ? "Gelöst ✓" : missing ? required.name + " benötigt" : "Untersuchen →";
+        const requirements = Array.isArray(required) ? required : (required ? [required] : []);
+        const missing = solved ? [] : requirements.filter(item => !hasItem(item.id));
+        object.classList.toggle("item-required", missing.length > 0);
+        status.textContent = solved ? "Gelöst ✓" : missing.length > 0
+            ? missing.map(item => item.name).join(" & ") + " benötigt" : "Untersuchen →";
     }
     const unlocked = allPuzzlesSolved();
     let doorStatus = doorObject.querySelector(".object-status");

@@ -356,6 +356,7 @@ const server = http.createServer((req,res) => {
     await object('tuer');
     await waitFor("location.pathname.endsWith('room5.html') && document.readyState==='complete' && typeof puzzleArea!=='undefined'");
     await check('currentLevel===5 && getUnlockedLevel()===5 && getSolvedCount()===0 && getTimeLeft()>=595', 'Finale mit zehn Minuten freigeschaltet');
+    await check("document.querySelector('[data-object=programm] .object-status').textContent==='Ausstiegsschlüssel & Signalmodul benötigt'", 'Stationskarte nennt beide benötigten Gegenstände');
     await object('programm');
     await check("document.querySelector('.puzzle-locked').textContent.includes('Ausstiegsschlüssel')", 'Programm verlangt zuerst Schlüssel');
     await object('schluessel');
@@ -368,9 +369,11 @@ const server = http.createServer((req,res) => {
     await click('#keyForm button'); await check('getSolvedCount()===0', 'falscher Schlüssel abgelehnt');
     await click('#puzzleGlitchButton');
     await check("getComputedStyle(document.querySelector('#puzzleArea .glitch-hint')).display!=='none'", 'Schlüsselbedingungen im Scan sichtbar');
+    await checkStationLayout('schluesselkern');
     for(const [letter,digit] of [...'ABCD'].map((letter,i)=>[letter,'2561'[i]])) await fill('#key'+letter,digit);
     await click('#keyForm button');
     await check("getSolvedCount()===1 && loadInventory().find(i=>i.id==='ausstiegsschluessel').value===25", 'Schlüssel mit Startwert gefunden');
+    await check("document.querySelector('[data-object=programm] .object-status').textContent==='Signalmodul benötigt'", 'Stationskarte nennt nach dem Schlüssel nur noch das fehlende Modul');
     await evaluate("saveInventory(loadInventory().filter(item=>item.id!=='ausstiegsschluessel'))");
     await click('#closePuzzle'); await object('schluessel');
     await check("getSolvedCount()===1 && loadInventory().find(i=>i.id==='ausstiegsschluessel').value===25", 'fehlende Belohnung nach unterbrochenem Speichern wiederhergestellt');
@@ -378,6 +381,10 @@ const server = http.createServer((req,res) => {
     await check("document.querySelector('.puzzle-locked').textContent.includes('Signalmodul')", 'ein einzelner Gegenstand öffnet das Programm nicht');
     await object('notversorgung'); await click('#escapeModuleCheck');
     await check("getSolvedCount()===1 && document.getElementById('puzzleFeedback').textContent.includes('genau drei')", 'fehlende Modulauswahl erklärt');
+    await checkStationLayout('notversorgung');
+    await touchTap('.escape-module-card:nth-child(2)');
+    await check("document.querySelector('[data-escape-module=B]').checked", 'Modulkarte per Touch auswählbar');
+    await click('[data-escape-module="B"]');
     const triples=[];
     for(let a=0;a<6;a++) for(let b=a+1;b<6;b++) for(let c=b+1;c<6;c++) triples.push([a,b,c].map(i=>'ABCDEF'[i]).join(''));
     for(const choice of triples.filter(choice=>choice!=='BCD')) {
@@ -390,6 +397,7 @@ const server = http.createServer((req,res) => {
     for(const letter of 'BCD') await click(`[data-escape-module="${letter}"]`);
     await click('#escapeModuleCheck');
     await check("getSolvedCount()===2 && loadInventory().find(i=>i.id==='signalmodul').value===19", 'optimale Notversorgung gibt Signalmodul');
+    await check("!document.querySelector('[data-object=programm]').classList.contains('item-required') && document.querySelector('[data-object=programm] .object-status').textContent==='Untersuchen →'", 'Stationskarte zeigt nach beiden Gegenständen freien Zugriff');
     await cdp('Page.reload'); await waitFor("document.readyState==='complete' && document.querySelector('.object.solved')");
     await check("getSolvedCount()===2 && hasItem('ausstiegsschluessel') && hasItem('signalmodul')", 'beide Gegenstände und Fortschritt nach Neuladen erhalten');
     await object('programm');
@@ -407,6 +415,7 @@ const server = http.createServer((req,res) => {
         await pause(150);
         await check('document.documentElement.scrollWidth<=innerWidth', `Level 5 bei ${width}px ohne Überlauf`);
     }
+    await checkStationLayout('ausstiegsprogramm');
     await fill('#programThird','034'); await click('#programForm button');
     await check('getSolvedCount()===3', 'Ausstiegsprogramm gelöst und finale Tür freigeschaltet');
     await object('tuer');

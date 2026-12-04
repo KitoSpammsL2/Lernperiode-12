@@ -93,6 +93,17 @@ const freePort = () => new Promise(resolve => {
     await cdp('Runtime.enable'); await cdp('Network.enable');
     await cdp('Emulation.setEmulatedMedia', {features:[{name:'prefers-reduced-motion', value:'reduce'}]});
 
+    const checkResponsive = async (name, panel) => {
+        for(const width of [1440,768,390,320]) {
+            await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<=390});
+            await check(`document.documentElement.scrollWidth<=innerWidth && document.querySelector(${JSON.stringify(panel)}).scrollWidth<=document.querySelector(${JSON.stringify(panel)}).clientWidth`, `${name} bei ${width}px ohne seitlichen Überlauf`);
+            if(process.env.SCREENSHOT_PATH && [1440,390].includes(width)) {
+                const shot=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:panel!== '#winScreen'});
+                fs.writeFileSync(process.env.SCREENSHOT_PATH.replace(/\.png$/, '-'+name+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
+            }
+        }
+    };
+
     // Hauptmenü über den Server
     await cdp('Page.navigate', {url: base + '/index.html'});
     await waitFor("document.readyState==='complete' && !!document.getElementById('rankingList') && document.getElementById('rankingList').dataset.state!=='loading'");
@@ -101,6 +112,12 @@ const freePort = () => new Promise(resolve => {
     await check("window.glitchServer===true && document.getElementById('rankingList').textContent.includes('Noch keine Zeiten')", 'Rangliste im Menü ist leer');
     await evaluate("const nameInput=document.getElementById('playerName'); nameInput.value='Testlauf'; nameInput.dispatchEvent(new Event('input'))");
     const playerId = await evaluate('getPlayerId()');
+    await check("!!document.querySelector('.menu-intro') && document.querySelectorAll('.menu-quickstart li').length===3", 'Startbildschirm zeigt Geschichte und drei Bedienungsschritte');
+    await evaluate("document.querySelector('.glitch-guide').open=true");
+    await checkResponsive('start-anleitung', '.menu');
+    await check("document.querySelector('.glitch-guide-content').textContent.includes('Escape') && document.querySelector('.glitch-guide-content').textContent.includes('automatisch')", 'Anleitung erklärt Tastatur und Inventar');
+    await evaluate("document.querySelector('.glitch-guide').open=false");
+    await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
 
     // Ganzer Durchgang von Level 1 bis 5
     await click('#startButton');
@@ -114,6 +131,13 @@ const freePort = () => new Promise(resolve => {
     await waitFor("!document.getElementById('rankLine').hidden");
     await check("document.getElementById('rankLine').textContent.includes('Platz 1 in der Rangliste')", 'Gewinnbildschirm zeigt Platz 1');
 
+    await check("document.activeElement.id==='winTitle' && document.querySelector('.game-room').inert && !!document.querySelector('.finish-story')", 'Abschluss erzählt das Ende und setzt den Tastaturfokus');
+    await checkResponsive('abschluss', '#winScreen');
+    await check("getComputedStyle(document.querySelector('.finish-card')).animationName==='none'", 'Abschluss respektiert reduzierte Bewegung');
+    await evaluate('window.finishReloadMarker=true');
+    await cdp('Page.reload');
+    await waitFor("!window.finishReloadMarker && document.readyState==='complete' && !!document.getElementById('winScreen') && !document.getElementById('rankLine').hidden");
+    await check("document.getElementById('rankLine').textContent.includes('Platz 1')", 'Ranglistenplatz bleibt nach Neuladen sichtbar');
     const bestTimes = await api('/bestzeiten');
     assert.equal(bestTimes.length, 1); assert.equal(bestTimes[0].name, 'Testlauf');
     assert.equal(bestTimes[0].seconds, await evaluate('runSeconds'));
@@ -137,8 +161,13 @@ const freePort = () => new Promise(resolve => {
     assert.equal((await api('/bestzeiten')).length, 1);
     console.log('PASS Durchgang ab Level 2 kommt nicht in die Rangliste');
 
+    await click('#playAgain');
+    await waitFor(levelReady(1));
+    await check('getSolvedCount()===0 && loadInventory().length===0', 'Noch einmal spielen startet einen frischen Durchgang');
+    await evaluate('returnToMenu()');
+    await waitFor(menuReady + " && document.getElementById('rankingList').dataset.state==='ready'");
+
     // Neuer Spieler: lokaler Stand weg, Rangliste auf dem Server bleibt
-    await click('#backToMenu');
     await waitFor(menuReady + " && !!document.getElementById('resetPlayer')");
     await evaluate('window.alteSeite=true'); await click('#resetPlayer'); await click('#resetPlayer');
     await waitFor("!window.alteSeite && " + menuReady + " && document.getElementById('rankingList').dataset.state==='ready'");

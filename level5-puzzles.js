@@ -12,13 +12,13 @@ const level5Views = {
         title: "SCHLÜSSELKERN – VIER ZIFFERN",
         html: `
             <p>Belege A, B, C und D mit vier unterschiedlichen Ziffern zwischen 1 und 6.</p>
-            <p class="glitch-hint">A + B = 7. C + D = 7. A × C = 12. B ist grösser als D.
+            <p class="glitch-hint"><span class="scan-hint-label">SCAN / ZIFFERNREGELN</span>A + B = 7. C + D = 7. A × C = 12. B ist grösser als D.
                 A ist kleiner als C.</p>
             <details><summary>Denkanstoss</summary><p>Beginne mit den möglichen Faktoren von 12.
                 Prüfe dann die beiden Summen und schliesse doppelte Ziffern aus.</p></details>
             <form id="keyForm" class="escape-form">
-                ${[..."ABCD"].map(letter => `<label for="key${letter}">Feld ${letter}</label>
-                    <input id="key${letter}" type="text" inputmode="numeric" maxlength="1" autocomplete="off">`).join("")}
+                <div class="key-grid">${[..."ABCD"].map(letter => `<div class="key-slot"><label for="key${letter}">Feld ${letter}</label>
+                    <input id="key${letter}" type="text" inputmode="numeric" maxlength="1" autocomplete="off"></div>`).join("")}</div>
                 <button type="submit">PRÜFEN</button>
             </form>`,
         setup: setupEscapeKey,
@@ -29,17 +29,17 @@ const level5Views = {
         title: "NOTVERSORGUNG – MODULAUSWAHL",
         html: `
             <p>Wähle genau drei Module mit der höchsten gemeinsamen Signalstärke.</p>
-            <p class="glitch-hint">Leistungsbudget: höchstens 10. Wärmebudget: höchstens 8.
+            <p class="glitch-hint"><span class="scan-hint-label">SCAN / MODULGRENZEN</span>Leistungsbudget: höchstens 10. Wärmebudget: höchstens 8.
                 Mindestens ein Gateway B oder E muss gewählt werden. Unter allen zulässigen
                 Kombinationen zählt die mit dem stärksten Signal.</p>
             <details><summary>Denkanstoss</summary><p>Vergleiche nur Dreiergruppen mit einem Gateway.
                 Streiche Gruppen, die eines der Budgets überschreiten.</p></details>
             <div class="escape-modules">
-                ${escapeModules.map(module => `<label><input type="checkbox" data-escape-module="${module.id}">
-                    Modul ${module.id} · Leistung ${module.power} · Wärme ${module.heat}
+                ${escapeModules.map(module => `<label class="escape-module-card"><input type="checkbox" data-escape-module="${module.id}">
+                    <strong>Modul ${module.id}</strong><span class="module-spec">Leistung ${module.power} · Wärme ${module.heat}</span>
                     <b class="glitch-hint">Signal ${module.signal}</b></label>`).join("")}
             </div>
-            <p id="moduleTotals" role="status">Auswahl: 0 · Leistung: 0 · Wärme: 0</p>
+            <p id="moduleTotals" class="escape-preview" role="status" aria-atomic="true">Auswahl: 0 · Leistung: 0 · Wärme: 0</p>
             <button type="button" id="escapeModuleCheck">PRÜFEN</button>`,
         setup: setupEscapeModules,
         incorrect: "Diese Auswahl ist zulässig, aber eine andere Kombination liefert mehr Signal.",
@@ -53,12 +53,16 @@ const level5Views = {
                 Bei ungeradem x wird x durch 3 × x − 1 ersetzt. Der Zielwert nach sechs
                 Durchläufen ist 26. Repariere die ungerade Anweisung und gib zusätzlich
                 den Wert nach dem dritten Durchlauf ein.</p>
-            <p class="glitch-hint">Nur die Konstante der ungeraden Anweisung ist defekt.
+            <p class="glitch-hint"><span class="scan-hint-label">SCAN / PROGRAMMDIAGNOSE</span>Nur die Konstante der ungeraden Anweisung ist defekt.
                 Teste −3, −1, +1 oder +3. Prüfe die Gerade/Ungerade-Bedingung zu Beginn
                 jedes Durchlaufs neu. Ein Durchlauf führt genau eine Anweisung aus.</p>
             <details><summary>Denkanstoss</summary><p>Schreibe sechs Zeilen auf.
                 Aus 44 wird zuerst 22, dann 11. Erst beim dritten Durchlauf wird die
                 reparierte ungerade Anweisung gebraucht.</p></details>
+            <pre class="program-listing" aria-label="Zu reparierender Programmablauf">6 DURCHLÄUFE
+GERADE:   x = x / 2
+UNGERADE: x = 3 × x − 1
+ZIEL:     x = 26</pre>
             <form id="programForm" class="escape-form">
                 <fieldset><legend>Reparierte Anweisung für ungerades x</legend>
                     ${[-3, -1, 1, 3].map(offset => `<label><input type="radio" name="programOffset" value="${offset}">

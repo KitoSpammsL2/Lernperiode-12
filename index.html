@@ -7,68 +7,41 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="faruk-design.css">
     <link rel="stylesheet" href="level-select.css">
+    <link rel="stylesheet" href="menu.css">
 </head>
 <body>
 
     <main class="menu">
-        <h1>GLITCH</h1>
-        <h2>Escape the Simulation</h2>
-
-        <p>Du bist in einer Simulation gefangen.</p>
-        <p>Kannst du entkommen?</p>
-
-        <button id="startButton">SPIEL STARTEN</button>
-        
-
-<details class="glitch-guide">
-
-    <summary>WIE SPIELT MAN GLITCH?</summary>
-
-    <div class="glitch-guide-content">
-
-        <h3>SO FUNKTIONIERT DAS SPIEL</h3>
-
-        <p>
-            Du bist in einer beschädigten Simulation gefangen.
-            Dein Ziel ist es, durch das Lösen von Rätseln
-            aus den verschiedenen Levels zu entkommen.
-        </p>
-
-        <h4>1. GEGENSTÄNDE UNTERSUCHEN</h4>
-        <p>
-            Klicke auf verschiedene Objekte im Raum.
-            Dort findest du Hinweise und Rätsel.
-        </p>
-
-        <h4>2. RÄTSEL LÖSEN</h4>
-        <p>
-            Löse die drei Rätsel eines Levels,
-            um den Ausgang freizuschalten.
-        </p>
-
-        <h4>3. GLITCH-MODUS</h4>
-        <p>
-            Aktiviere den Glitch-Modus,
-            um versteckte Informationen zu entdecken.
-            Manche Hinweise sind nur in diesem Modus sichtbar.
-        </p>
-
-        <h4>4. TIMER</h4>
-        <p>
-            Du hast nur begrenzt Zeit.
-            Läuft der Countdown ab, verlierst du das Spiel.
-        </p>
-
-        <h4>5. AUSGANG</h4>
-        <p>
-            Sobald alle Rätsel gelöst sind,
-            kannst du den Ausgang öffnen
-            und das nächste Level erreichen.
-        </p>
-
-    </div>
-
-</details>
+        <header class="menu-intro">
+            <p class="menu-eyebrow">FÜNF SEKTOREN. EIN AUSSTIEG.</p>
+            <h1>GLITCH</h1>
+            <h2>Escape the Simulation</h2>
+            <p class="menu-story">Du erwachst in einer beschädigten Simulation. Entschlüssle ihre Systeme, sammle wichtige Gegenstände und finde den Weg nach draussen.</p>
+            <div class="menu-facts" aria-label="Spielübersicht"><span>5 Levels</span><span>3 Rätsel pro Raum</span><span>Verborgene Hinweise</span></div>
+        </header>
+        <button type="button" id="startButton">SPIEL STARTEN <span aria-hidden="true">→</span></button>
+        <section class="menu-quickstart" aria-labelledby="quickstartTitle">
+            <h3 id="quickstartTitle">DEIN WEG NACH DRAUSSEN</h3>
+            <ol><li><strong>Untersuchen</strong><span>Wähle eine Station und löse ihr Rätsel.</span></li>
+                <li><strong>Ansicht wechseln</strong><span>Der Glitch-Modus macht verborgene Regeln sichtbar.</span></li>
+                <li><strong>Entkommen</strong><span>Drei gelöste Rätsel schalten den Ausgang frei.</span></li></ol>
+        </section>
+        <details class="glitch-guide">
+            <summary>BEDIENUNG & HINWEISE</summary>
+            <div class="glitch-guide-content">
+                <h3>SO SPIELST DU GLITCH</h3>
+                <h4>Objekte und Hinweise</h4>
+                <p>Tippe oder klicke eine Station an. Mit „Hinweise anzeigen“ wechselst du direkt im Rätsel in den Glitch-Modus. Deine Eingaben bleiben beim Umschalten erhalten.</p>
+                <h4>Timer und Fortschritt</h4>
+                <p>Die Zeit gilt pro Level und läuft auch beim Lesen weiter. Timer, Fortschritt und Inventar bleiben beim Neuladen erhalten. Im Systemkern und im Finale hast du mehr Zeit.</p>
+                <h4>Gefundene Gegenstände</h4>
+                <p>Gegenstände landen automatisch im Inventar. Bei passenden Rätseln werden sie automatisch verwendet.</p>
+                <h4>Tastatur und Rückweg</h4>
+                <p>Mit Tab wählst du Schaltflächen und Eingaben, mit Enter oder der Leertaste aktivierst du Schaltflächen. Escape oder „Zurück zu den Objekten“ schliesst das Rätsel.</p>
+                <h4>Bestzeiten und neue Spieler</h4>
+                <p>Für eine Gesamtzeit und einen Online-Ranglistenplatz startest du in Level 1. Freigeschaltete Levels kannst du einzeln üben. „Neuer Spieler“ setzt den lokalen Spielstand nach einer zweiten Bestätigung zurück; die Online-Rangliste bleibt erhalten.</p>
+            </div>
+        </details>
 
     </main>
 
