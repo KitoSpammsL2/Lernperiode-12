@@ -160,8 +160,11 @@ function sendProgress() {
     saveProgressOnServer();
 
     // Nur ein ganzer Durchgang ab Level 1 kommt in die Bestzeiten
+    // Die Antwort enthält den Platz in der Rangliste (Anzeige in door.js)
     if (currentState === GameState.WON && runSeconds !== null) {
-        saveRunOnServer(runSeconds);
+        saveRunOnServer(runSeconds).then(result => {
+            if (typeof showRank === "function") showRank(result);
+        });
     }
 }
 
