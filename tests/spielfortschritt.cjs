@@ -126,6 +126,15 @@ const server = http.createServer((req,res) => {
     await check("hasItem('zugangskarte') && document.getElementById('inventory').textContent.includes('Zugangskarte')",'Inventar bleibt nach dem Neuladen');
     await loseNow(); await click('#restartLevel'); await waitFor(level('room4.html') + " && currentState===GameState.PLAYING");
     await check("!hasItem('zugangskarte') && getSolvedCount()===0",'Level-Neustart entfernt die Gegenstände dieses Levels');
+
+    // Neuer Spieler: Der lokale Spielstand wird erst nach dem zweiten Klick gelöscht.
+    await cdp('Page.navigate',{url:base+'/index.html'}); await waitFor("document.readyState==='complete' && !!document.getElementById('resetPlayer')");
+    await evaluate("localStorage.setItem('glitchPlayerName','Testperson')");
+    await click('#resetPlayer');
+    await check("document.getElementById('resetPlayer').textContent.includes('WIRKLICH') && getUnlockedLevel()===maxLevels && getBestTime()!==null",'erster Klick auf Neuer Spieler fragt nur nach');
+    await evaluate('window.alteSeite=true'); await click('#resetPlayer');
+    await waitFor("!window.alteSeite && document.readyState==='complete' && !!document.getElementById('resetPlayer')");
+    await check("getUnlockedLevel()===1 && getBestTime()===null && loadInventory().length===0 && localStorage.getItem('glitchProgress')===null && getSavedPlayerName()==='' && [...document.querySelectorAll('.level-buttons button')].filter(b=>b.disabled).length===maxLevels-1",'Neuer Spieler löscht Fortschritt, Bestzeit, Inventar und Namen');
     assert.deepEqual(errors,[],'keine Browser- oder Konsolenfehler'); assert.deepEqual(failed,[],'keine fehlgeschlagenen Ressourcen');
     console.log('PASS keine Browserfehler oder fehlgeschlagenen Ressourcen');
 })().catch(err=>{console.error(err);process.exitCode=1;}).finally(async()=>{

@@ -142,3 +142,7 @@
 /* Eigener letzter Durchgang in der Rangliste */
 #rankingList .ranking-own { background: #ff00aa14; border-radius: 8px; }
 #rankingList .ranking-you { display: inline-block; padding: 1px 6px; color: #090914; background: #ff91d9; border-radius: 4px; font-size: 10px; font-weight: bold; letter-spacing: 1px; }
+
+/* Spielstand für eine neue Person zurücksetzen */
+.level-select .reset-player { margin-top: 22px; padding: 8px 18px; font-size: 13px; border-color: #ff00aa; color: #ff91d9; }
+.level-select .reset-player:hover, .level-select .reset-player.confirm { background: #ff00aa; color: #090914; }
