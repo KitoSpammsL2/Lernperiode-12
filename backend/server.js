@@ -11,8 +11,9 @@ const port = process.env.PORT || 3000;
 // Ordner mit index.html, room.html usw. (eine Ebene über dem Backend)
 const gameFolder = path.join(__dirname, "..");
 
-// Gespeicherte Bestzeiten und Spielstände (wird nicht ins Repository übernommen)
-const dataFolder = path.join(__dirname, "data");
+// Gespeicherte Bestzeiten und Spielstände (wird nicht ins Repository übernommen).
+// Mit GLITCH_DATA_DIR lässt sich ein anderer Ordner wählen, z.B. für Tests.
+const dataFolder = process.env.GLITCH_DATA_DIR || path.join(__dirname, "data");
 const dataFile = path.join(dataFolder, "speicher.json");
 
 // Höchstens so viele Bestzeiten aufbewahren
@@ -145,6 +146,11 @@ app.use((error, req, res, next) => {
     }
 
     next(error);
+});
+
+// Das Spiel hat kein eigenes Symbol: leere Antwort statt Fehler 404 im Browser
+app.get("/favicon.ico", (req, res) => {
+    res.status(204).end();
 });
 
 // Den Backend-Ordner selbst nicht ausliefern (Quellcode, Daten und node_modules)
