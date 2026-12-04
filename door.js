@@ -88,6 +88,7 @@ function showWinScreen() {
         <h1>SIMULATION ABGESCHLOSSEN</h1>
         <h2>Du bist entkommen!</h2>
         ${getTimeLines()}
+        <p id="rankLine" role="status" hidden></p>
         <button id="backToMenu">HAUPTMENÜ</button>
     `);
 
@@ -96,6 +97,24 @@ function showWinScreen() {
             returnToMenu();
             screen.remove();
         });
+}
+
+// Platz in der Rangliste nach einem ganzen Durchgang anzeigen (Antwort vom Server)
+function showRank(result) {
+    const line = document.getElementById("rankLine");
+
+    if (!line) return;
+
+    if (!result) {
+        line.textContent = "Rangliste nicht erreichbar.";
+    } else if (Number.isInteger(result.rank)) {
+        line.textContent = "Platz " + result.rank + " in der Rangliste" +
+            (result.rank <= 10 ? " – du bist in den Top 10!" : "");
+    } else {
+        line.textContent = "Nicht unter den besten 100 Zeiten.";
+    }
+
+    line.hidden = false;
 }
 
 // Verlustbildschirm erstellen

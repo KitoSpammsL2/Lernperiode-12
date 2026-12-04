@@ -4,6 +4,7 @@
 const apiUrl = "/api";
 const playerIdKey = "glitchPlayerId";
 const playerNameKey = "glitchPlayerName";
+const lastRunKey = "glitchLastRun";
 
 // Läuft das Spiel über den Express-Server? (Der Server setzt window.glitchServer)
 function isServerAvailable() {
@@ -97,9 +98,29 @@ function saveProgressOnServer() {
     });
 }
 
-// Zeit eines ganzen Durchgangs an die Bestzeiten auf dem Server senden
-function saveRunOnServer(seconds) {
-    return sendToServer("/bestzeiten", { name: getPlayerName(), seconds: seconds });
+// Zeit eines ganzen Durchgangs an die Bestzeiten auf dem Server senden.
+// Der eigene Eintrag wird gemerkt, damit die Rangliste ihn hervorheben kann.
+async function saveRunOnServer(seconds) {
+    const result = await sendToServer("/bestzeiten", { name: getPlayerName(), seconds: seconds });
+
+    if (result && result.entry) {
+        try {
+            localStorage.setItem(lastRunKey, result.entry.date);
+        } catch (error) {
+            console.warn("Eigener Eintrag konnte nicht gemerkt werden.");
+        }
+    }
+
+    return result;
+}
+
+// Zeitpunkt des eigenen letzten Durchgangs auf dem Server ("" = noch keiner)
+function getLastRunDate() {
+    try {
+        return localStorage.getItem(lastRunKey) || "";
+    } catch (error) {
+        return "";
+    }
 }
 
 // Status des Servers abfragen (null = kein Server erreichbar)

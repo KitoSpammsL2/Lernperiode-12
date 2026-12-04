@@ -315,7 +315,7 @@ sich erst nach drei gelösten Rätseln.
 
 ### Kaito – CTO & Spiellogik
 - [x] Level 5 in die Levelsteuerung integrieren. (Levelwechsel von Level 4 zu Level 5 ermöglichen, Level 5 als letztes Level festlegen, Grundgerüst für Faruk und Laurentiu bereitstellen)
-- [ ] Eigenen Platz in der Rangliste anzeigen. (Platz nach einem ganzen Durchgang vom Server zurückgeben, im Gewinnbildschirm anzeigen, Rangliste im Menü aktualisieren)
+- [x] Eigenen Platz in der Rangliste anzeigen. (Platz nach einem ganzen Durchgang vom Server zurückgeben, im Gewinnbildschirm anzeigen, Rangliste im Menü aktualisieren)
 - [ ] Spielstand für neue Spieler zurücksetzen. (Knopf im Hauptmenü, Fortschritt, Inventar und Freischaltung löschen, Bestzeiten auf dem Server behalten)
 - [ ] Alle fünf Levels gesamthaft testen. (Browser-Tests auf Level 5 erweitern, Durchgang von Level 1 bis 5 prüfen, gefundene Fehler beheben)
 

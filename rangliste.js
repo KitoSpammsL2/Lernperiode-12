@@ -54,6 +54,14 @@ async function showRanking() {
                 const time = document.createElement('span');
                 time.className = 'ranking-time';
                 time.textContent = formatTime(entry.seconds);
+                // Eigenen letzten Durchgang markieren (gemerkt in api.js)
+                if (entry.date && entry.date === getLastRunDate()) {
+                    item.classList.add('ranking-own');
+                    const you = document.createElement('span');
+                    you.className = 'ranking-you';
+                    you.textContent = 'DU';
+                    name.append(' ', you);
+                }
                 item.append(place, name, time);
                 return item;
             }));

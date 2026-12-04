@@ -138,3 +138,7 @@
     .ranking { padding: 20px 14px; }
     #rankingList li { padding-left: 4px; padding-right: 4px; gap: 6px; grid-template-columns: 25px minmax(0, 1fr) auto; }
 }
+
+/* Eigener letzter Durchgang in der Rangliste */
+#rankingList .ranking-own { background: #ff00aa14; border-radius: 8px; }
+#rankingList .ranking-you { display: inline-block; padding: 1px 6px; color: #090914; background: #ff91d9; border-radius: 4px; font-size: 10px; font-weight: bold; letter-spacing: 1px; }
