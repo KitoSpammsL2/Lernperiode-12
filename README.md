@@ -355,4 +355,48 @@ Antworten und Türöffnung nach Ablauf der Zeit werden sofort abgelehnt.
 - [ ] Vorführversion vorbereiten. (Startanleitung im README ergänzen, Server mit einem Befehl starten, Spiel auf einem anderen Laptop testen)
 
  ### Laurentiu – COO & Rätselentwicklung   
-- [ ] Rätsel für den Abschluss dokumentieren. (Rätsel und Lösungen aller Levels übersichtlich im README festhalten, Lösungsblatt für die Vorführung erstellen)
+- [x] Rätsel für den Abschluss dokumentieren. (Rätsel und Lösungen aller Levels übersichtlich im README festhalten, Lösungsblatt für die Vorführung erstellen)
+
+## Rätsel und Lösungen für die Vorführung
+
+Stand 11.12.2026. Die Eingaben sind mit der aktuellen Lösungsprüfung und den
+Glitch-Hinweisen im Code abgeglichen. Das druckbare
+[Lösungsblatt](Loesungsblatt.pdf) enthält alle 15 Lösungen mit kurzen Erklärungen.
+
+| Level | Objekt / Rätsel | Eingabe oder Auswahl | Herleitung |
+|---|---|---|---|
+| 1 | Schrank / Zahlenschloss | **2048** | Rot, Blau, Grün, Gelb ergeben im Glitch-Modus 2, 0, 4, 8. |
+| 1 | Terminal / Geheimschrift | **★ → ▲ → ● → ◆ → ■ → ✚** | Die Symbole stehen für G, L, I, T, C, H. In dieser Reihenfolge anklicken. |
+| 1 | Stromkasten / Energieschalter | **A AN, B AUS, C AN** | Zwei Schalter müssen an sein. B ist defekt. |
+| 2 | Konsole / Verschobene Daten | **RESET** | UHVHW mit jedem Buchstaben drei Stellen im Alphabet zurück entschlüsseln. |
+| 2 | Tresor / Datenfragmente | **6842** | C, A, D, B ablesen. Die zugehörigen Ziffern sind 6, 8, 4, 2. |
+| 2 | Server / Sicherer Neustart | **nur B und D einschalten** | A und C sind beschädigt. B und D sind intakt. |
+| 3 | Zugriffsterminal / Chipreihenfolge | **9 → 7 → 6 → 2 → 4** | 9 steht direkt links von 7, zwei Chips liegen zwischen 9 und 2, 4 steht rechts von 7 und 6, 6 liegt neben 2. |
+| 3 | Datenpuffer / Bitfehler | **Position 6**, Nutzbits **1011** | Fehler in B und C, aber nicht A. Position 6 umdrehen ergibt 0110011. Positionen 3, 5, 6, 7 lesen. |
+| 3 | Routenpult / Quarantäne | **S → B → C → D → Z** | Kosten 3+2+2+3=10. C wird besucht, nur D–Z ist instabil. Ab dem vorgegebenen S auf B, C, D, Z klicken. |
+| 4 | Wartungsschacht / Zehnerräder | **7285** | Endstellungen A=2, B=5, C=7, D=8. In der Reihenfolge C, A, D, B lesen. Gibt die Zugangskarte. |
+| 4 | Signalverstärker / XOR-Filter | **000100** | Maske 101101 um zwei Stellen nach links drehen ergibt 110110. XOR mit 110010 ergibt 000100. Nur das vierte Ausgabebit von links einschalten. |
+| 4 | Kontrollraum / Prozessplan | Start C **5**, Start E **10**, Ende E **12** | A endet bei 3, B bei 5, C bei 9, D bei 10. E wartet auf C und D. Zugangskarte erforderlich. |
+| 5 | Schlüsselkern / Vier Ziffern | **A=2, B=5, C=6, D=1** | Summen 7 und 7, Produkt A×C=12, B>D und A<C. Gibt den Ausstiegsschlüssel mit Wert 25. |
+| 5 | Notversorgung / Modulauswahl | **B, C und D** | Leistung 10, Wärme 8, Signal 19. Gateway B ist dabei. Das ist die stärkste zulässige Dreiergruppe und gibt das Signalmodul mit Wert 19. |
+| 5 | Ausstiegsprogramm / Reparatur | Anweisung **3×x+1**, Wert nach dem dritten Durchlauf **34** | Startwert 25+19=44. Sechs Durchläufe ergeben 44 → 22 → 11 → 34 → 17 → 52 → 26. Beide Gegenstände erforderlich. |
+
+### Ablauf für die Demo
+
+1. Für einen vollständigen Durchgang im Hauptmenü „Spiel starten“ wählen.
+   Die Bestzeit zählt bei einem Start ab Level 1.
+2. Ein Objekt öffnen und „Hinweise anzeigen“ aktivieren, um den Glitch-Modus
+   zu demonstrieren. Danach die Lösung aus der Übersicht eingeben.
+3. Nach drei gelösten Rätseln den Ausgang des jeweiligen Raums anklicken.
+   Die Zeitlimits betragen für Level 1 bis 3 je 5 Minuten, für Level 4
+   7 Minuten und für Level 5 10 Minuten.
+4. In Level 4 zuerst den Wartungsschacht lösen. Die Zugangskarte ermöglicht
+   den Kontrollraum. In Level 5 vor dem Ausstiegsprogramm Schlüsselkern und
+   Notversorgung lösen. Die Gegenstände werden automatisch verwendet.
+5. Nach dem letzten Ausgang den Abschlussbildschirm zeigen. Die Rangliste
+   benötigt den laufenden Express-Server.
+
+Bei einer kurzen Vorführung kann ein bereits freigeschaltetes Level über die
+Levelauswahl gestartet werden. Dieser Einstieg zählt nicht als vollständiger
+Bestzeit-Durchgang. Ein Level-Neustart setzt dessen Rätsel und Gegenstände
+zurück. Denkanstösse bieten zusätzliche Hilfe bei den späteren Levels.
