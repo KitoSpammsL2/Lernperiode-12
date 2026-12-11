@@ -46,7 +46,7 @@ function resetPlayer() {
     resetAllPuzzles();
 
     try {
-        [unlockedLevelKey, bestTimeKey, playerIdKey, playerNameKey, lastRunKey]
+        [unlockedLevelKey, bestTimeKey, playerIdKey, playerNameKey, lastRunKey, "glitchSecrets"]
             .forEach(key => localStorage.removeItem(key));
         sessionStorage.removeItem(stateStorageKey);
     } catch (error) {
