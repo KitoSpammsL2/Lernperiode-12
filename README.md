@@ -383,7 +383,7 @@ Antworten und Türöffnung nach Ablauf der Zeit werden sofort abgelehnt.
 
 
 ### Faruk – CEO & Frontend
-- [ ] Product Launch vorbereiten. (Präsentation mit Idee, Team und Demo-Ablauf erstellen, Aufgaben für die Vorführung verteilen, Plakat aktualisieren)
+- [x] Product Launch vorbereiten. (Präsentation mit Idee, Team und Demo-Ablauf erstellen, Aufgaben für die Vorführung verteilen, Plakat aktualisieren)
 
 ### Kaito – CTO & Spiellogik
 - [x] Vorführversion vorbereiten. (Startanleitung im README ergänzen, Server mit einem Befehl starten, Spiel auf einem anderen Laptop testen)
