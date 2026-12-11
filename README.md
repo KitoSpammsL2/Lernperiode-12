@@ -28,6 +28,40 @@ Für die gemeinsame Entwicklung verwenden wir **GitHub**. Jedes Teammitglied üb
 
 Unser Ziel ist es, am Ende der Lernperiode ein vollständig spielbares und unterhaltsames Browser-Game präsentieren zu können.
 
+## Spiel starten
+
+Voraussetzung: [Node.js](https://nodejs.org) ab Version 18. Im Projektordner:
+
+```
+npm start
+```
+
+Beim ersten Start werden die Pakete für den Server automatisch installiert
+(dafür braucht es Internet). Danach das Spiel unter **http://localhost:3000**
+öffnen. Beenden mit `Ctrl+C`.
+
+Ist Port 3000 schon besetzt, einen anderen wählen (PowerShell):
+`$env:PORT=3001; npm start`
+
+Ohne Server lässt sich `index.html` auch direkt im Browser öffnen. Das Spiel
+funktioniert dann ebenfalls, nur Rangliste und Spielername fehlen.
+
+### Ablauf bei der Vorführung
+
+1. Server mit `npm start` starten und http://localhost:3000 öffnen.
+2. Vor jeder neuen Person im Hauptmenü zweimal auf **NEUER SPIELER** klicken
+   und den Namen eingeben.
+3. Mit **SPIEL STARTEN** beginnen. Nur ein ganzer Durchgang ab Level 1 kommt
+   in die Rangliste.
+4. Die Bestzeiten stehen in `backend/data/speicher.json`. Für eine leere
+   Rangliste den Server beenden und diese Datei löschen.
+
+### Tests
+
+`npm test` führt alle vier Browser-Tests aus (Google Chrome muss installiert
+sein). Der Gesamttest spielt alle fünf Levels mit dem echten Server durch und
+verändert die gespeicherten Bestzeiten nicht.
+
 
 ## Faruk – CEO & Frontend
 - [x] HTML-, CSS- und JavaScript-Grundstruktur erstellen. (index.html, style.css und script.js erstellen)
@@ -352,7 +386,7 @@ Antworten und Türöffnung nach Ablauf der Zeit werden sofort abgelehnt.
 - [ ] Product Launch vorbereiten. (Präsentation mit Idee, Team und Demo-Ablauf erstellen, Aufgaben für die Vorführung verteilen, Plakat aktualisieren)
 
 ### Kaito – CTO & Spiellogik
-- [ ] Vorführversion vorbereiten. (Startanleitung im README ergänzen, Server mit einem Befehl starten, Spiel auf einem anderen Laptop testen)
+- [x] Vorführversion vorbereiten. (Startanleitung im README ergänzen, Server mit einem Befehl starten, Spiel auf einem anderen Laptop testen)
 
  ### Laurentiu – COO & Rätselentwicklung   
 - [ ] Rätsel für den Abschluss dokumentieren. (Rätsel und Lösungen aller Levels übersichtlich im README festhalten, Lösungsblatt für die Vorführung erstellen)

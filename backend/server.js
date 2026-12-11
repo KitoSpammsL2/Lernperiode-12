@@ -181,6 +181,16 @@ app.use((req, res, next) => {
 // Alle anderen Dateien (CSS, JavaScript) normal ausliefern
 app.use(express.static(gameFolder));
 
-app.listen(port, () => {
+// Express 5 ruft diese Funktion auch bei einem Fehler auf, z.B. wenn der Port besetzt ist
+app.listen(port, (error) => {
+    if (error && error.code === "EADDRINUSE") {
+        console.error("Port " + port + " ist schon besetzt. Läuft der Server bereits in einem anderen Fenster?");
+        console.error("Anderen Port wählen, z.B. in PowerShell: $env:PORT=3001; npm start");
+        process.exit(1);
+    }
+
+    if (error) throw error;
+
     console.log("GLITCH-Server läuft auf http://localhost:" + port);
+    console.log("Spiel im Browser öffnen. Beenden mit Ctrl+C.");
 });
